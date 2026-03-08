@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sorpresa Para Lore</title>
+  <style>
+    html, body {
+      margin: 0;
+      width: 100%;
+      height: 100%;
+      background: #080809;
+      overflow: hidden;
+    }
+
+    #appFrame {
+      width: 100vw;
+      height: 100vh;
+      border: 0;
+      display: block;
+      background: #080809;
+    }
+  </style>
+</head>
+<body>
+  <iframe id="appFrame" title="Sorpresa para Lore" allow="autoplay"></iframe>
+
+  <script>
+    (function () {
+      const allowedPages = new Set(["index.html", "carta.html", "flores.html"]);
+      const params = new URLSearchParams(window.location.search);
+      const pageFromUrl = (params.get("page") || "index.html").toLowerCase();
+      const currentPage = allowedPages.has(pageFromUrl) ? pageFromUrl : "index.html";
+      const frame = document.getElementById("appFrame");
+
+      frame.src = currentPage;
+
+      frame.addEventListener("load", function () {
+        try {
+          const path = frame.contentWindow.location.pathname || "";
+          const page = (path.split("/").pop() || "index.html").toLowerCase();
+
+          if (!allowedPages.has(page)) {
+            return;
+          }
+
+          const newQuery = "?page=" + encodeURIComponent(page);
+
+          if (window.location.search !== newQuery) {
+            window.history.replaceState({}, "", "app.html" + newQuery);
+          }
+
+          if (frame.contentDocument && frame.contentDocument.title) {
+            document.title = frame.contentDocument.title;
+          }
+        } catch (_error) {
+          // same-origin required; ignored if unavailable
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

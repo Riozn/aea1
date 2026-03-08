@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script>
+    (function () {
+      if (window.top !== window.self) {
+        return;
+      }
+
+      var file = (window.location.pathname.split("/").pop() || "index.html").toLowerCase();
+
+      if (file === "app.html") {
+        return;
+      }
+
+      window.location.replace("app.html?page=" + encodeURIComponent(file));
+    })();
+  </script>
+  <title>Sorpresa Para Lore</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=20260308k">
+</head>
+<body class="page-home">
+  <div id="heartsLayer" class="hearts-layer" aria-hidden="true"></div>
+
+  <main class="container min-vh-100 d-flex align-items-center justify-content-center py-4 py-md-5">
+    <section class="romantic-card position-relative shadow-lg" data-reveal>
+      <div id="watermelonField" class="watermelon-field" aria-hidden="true"></div>
+
+      <p class="tagline mb-2" data-reveal>Para Lore, con mucho amor</p>
+      <h1 class="display-title mb-3" data-reveal>Feliz Dia de la Mujer, Lore</h1>
+      <p class="lead-text mb-4" data-reveal>
+        Encuentra todas las parejas de fotos para desbloquear la carta.
+      </p>
+
+      <div class="game-box" data-reveal>
+        <div class="game-toolbar d-flex flex-wrap align-items-end justify-content-between gap-2 mb-3">
+          <div class="difficulty-wrap">
+            <label for="difficultySelect" class="form-label form-label-sm mb-1">Dificultad</label>
+            <select id="difficultySelect" class="form-select form-select-sm">
+              <option value="easy">Suave (6 parejas)</option>
+              <option value="hard">Desafio (10 parejas)</option>
+            </select>
+          </div>
+
+          <button id="resetGameBtn" class="btn btn-outline-danger btn-sm" type="button">Reiniciar juego</button>
+        </div>
+
+        <div class="game-stats mb-3">
+          <div class="game-stat">
+            <span class="stat-label">Tiempo</span>
+            <span id="timerValue" class="stat-value">00:00</span>
+          </div>
+          <div class="game-stat">
+            <span class="stat-label">Movimientos</span>
+            <span id="movesValue" class="stat-value">0</span>
+          </div>
+          <div class="game-stat">
+            <span class="stat-label">Parejas</span>
+            <span id="pairsValue" class="stat-value">0/0</span>
+          </div>
+        </div>
+
+        <div id="memoryGrid" class="memory-grid" role="group" aria-label="Juego de memoria romantico"></div>
+        <p id="statusMessage" class="status-message mt-3 mb-0" aria-live="polite"></p>
+      </div>
+
+      <a id="nextBtn" class="btn btn-success btn-lg mt-4 d-none" href="carta.html">
+        Pasar a la carta de Lore
+      </a>
+    </section>
+  </main>
+
+  <script id="game-photo-routes" type="application/json">
+    [
+      "assets/photos/persona-01.svg",
+      "assets/photos/persona-02.svg",
+      "assets/photos/persona-03.svg",
+      "assets/photos/persona-04.svg",
+      "assets/photos/persona-05.svg",
+      "assets/photos/persona-06.svg",
+      "assets/photos/persona-07.svg",
+      "assets/photos/persona-08.svg",
+      "assets/photos/persona-09.svg",
+      "assets/photos/persona-10.svg",
+      "assets/photos/persona-11.svg",
+      "assets/photos/persona-12.svg"
+    ]
+  </script>
+
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+  <script src="script.js?v=20260308k" defer></script>
+</body>
+</html>
+
+

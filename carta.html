@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script>
+    (function () {
+      if (window.top !== window.self) {
+        return;
+      }
+
+      var file = (window.location.pathname.split("/").pop() || "carta.html").toLowerCase();
+
+      if (file === "app.html") {
+        return;
+      }
+
+      window.location.replace("app.html?page=" + encodeURIComponent(file));
+    })();
+  </script>
+  <title>Carta Para Lore</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=20260308k">
+</head>
+<body class="page-letter">
+  <div id="heartsLayer" class="hearts-layer" aria-hidden="true"></div>
+
+  <main class="container min-vh-100 d-flex align-items-center justify-content-center py-4 py-md-5">
+    <section class="letter-paper shadow-lg" data-reveal>
+      <p class="tagline mb-2" data-reveal>Un pedacito de mi corazon</p>
+      <h1 class="display-title mb-3" data-reveal>Carta Para Lore</h1>
+      <p class="lead-text mb-4" data-reveal>Abre el sobre y descubre lo que siento por ti.</p>
+
+      <div class="envelope-stage" data-reveal>
+        <div id="envelope3d" class="envelope-3d" data-tilt data-tilt-max="8" data-tilt-speed="500" data-tilt-glare data-tilt-max-glare="0.25">
+          <div class="envelope-body">
+            <button id="openEnvelopeBtn" class="btn btn-sm btn-rose envelope-seal" type="button">Abrir carta</button>
+            <div class="envelope-flap"></div>
+
+            <article id="loveLetter" class="letter-sheet" aria-label="Mensaje romantico para Lore">
+              <h2>Mi Lore</h2>
+              <p>
+                Hoy quiero recordarte lo increible que eres. Tu fuerza, tu dulzura y tu forma de
+                mirar la vida me inspiran cada dia.
+              </p>
+              <p>
+                Eres una mujer admirable, llena de luz y corazon. Tu sonrisa tiene esa magia que
+                calma todo y vuelve bonito cualquier momento.
+              </p>
+              <p>
+                En este 8 de marzo de 2026 celebro tu esencia, tu valentia y lo especial que eres.
+                Gracias por existir y por hacer el mundo mas lindo con tu presencia.
+              </p>
+              <p class="signature mb-0">Con carino infinito, para ti Lore.</p>
+            </article>
+          </div>
+        </div>
+      </div>
+
+      <div class="d-flex flex-wrap gap-2 mt-4 justify-content-center" data-reveal>
+        <button id="toggleEnvelopeBtn" class="btn btn-outline-danger" type="button">Cerrar sobre</button>
+        <a class="btn btn-rose btn-lg" href="flores.html">Ir a la sorpresa final</a>
+      </div>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/vanilla-tilt@1.8.1/dist/vanilla-tilt.min.js" defer></script>
+  <script src="script.js?v=20260308k" defer></script>
+</body>
+</html>
